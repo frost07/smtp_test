@@ -1,0 +1,11 @@
+services:
+  smtp-tester:
+    build: .
+    container_name: smtp-tester
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-smtp-test-secret}
+      - PORT=8000
+    restart: unless-stopped
+
